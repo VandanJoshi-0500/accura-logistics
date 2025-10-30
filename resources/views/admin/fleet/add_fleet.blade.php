@@ -1,0 +1,196 @@
+@extends('admin.layouts.app')
+
+@section('content')
+<main id="mainContent" class="container-fluid main-content">
+    <div class="main-content">
+        <p class="main-container-title">
+            Dashboard <i class="fa-solid fa-angles-right"></i> Master
+            <i class="fa-solid fa-angles-right"></i> Add Fleet
+        </p>
+
+        <div class="challan-add-main-right-container">
+            <div class="make-search-and-btn-container">
+                <div class="make-title">
+                    <h3>Add Fleet</h3>
+                </div>
+                <div class="make-list-btns">
+                    <a class='addurl' href="{{ route('fleet') }}">
+                        <button type="button" class="export-btn">Go Back</button>
+                    </a>
+                </div>
+            </div>
+
+            <form action="{{ route('fleet.store') }}" method="POST" enctype="multipart/form-data" class="py-3">
+                @csrf
+
+                {{-- ================= Fleet Details ================= --}}
+                <div class="border p-4 rounded client-add-box">
+                    <h4 class="fw-bold mb-4 pb-2 border-bottom">Fleet</h4>
+                    <div class="row">
+                        <div class="mb-3 col-md-6">
+                            <label class="form-label">Fleet No. / Vehicle No. <span class="text-danger">*</span></label>
+                            <input name="vehicle_no" value="{{ old('vehicle_no') }}" class="form-control"
+                                placeholder="Enter Fleet No. / Vehicle No.">
+                            @error('vehicle_no') <small class="text-danger">{{ $message }}</small> @enderror
+                        </div>
+
+                        <div class="mb-3 col-md-6">
+                            <label class="form-label">Brand Name <span class="text-danger">*</span></label>
+                            <input name="brand_no" value="{{ old('brand_no') }}" class="form-control"
+                                placeholder="Enter Brand Name">
+                            @error('brand_no') <small class="text-danger">{{ $message }}</small> @enderror
+                        </div>
+
+                        <div class="mb-3 col-md-6">
+                            <label class="form-label">Fleet Size (Mt.) <span class="text-danger">*</span></label>
+                            <input name="fleet_size" value="{{ old('fleet_size') }}" class="form-control"
+                                placeholder="Enter Fleet Size">
+                            @error('fleet_size') <small class="text-danger">{{ $message }}</small> @enderror
+                        </div>
+
+                        <div class="mb-3 col-md-6">
+                            <label class="form-label">Fleet Capacity (Ton) <span class="text-danger">*</span></label>
+                            <input name="fleet_capacity" value="{{ old('fleet_capacity') }}" class="form-control"
+                                placeholder="Enter Fleet Capacity">
+                            @error('fleet_capacity') <small class="text-danger">{{ $message }}</small> @enderror
+                        </div>
+
+                        <div class="mb-3 col-md-6">
+                            <label class="form-label">Type Of Fleet <span class="text-danger">*</span></label>
+                            <input type="text" name="type_of_fleet" value="{{ old('type_of_fleet') }}" class="form-control"
+                                placeholder="Enter Fleet Type">
+                            @error('type_of_fleet') <small class="text-danger">{{ $message }}</small> @enderror
+                        </div>
+
+                        <div class="mb-3 col-md-6">
+                            <label class="form-label">Types Of Carrying Material <span class="text-danger">*</span></label>
+                            <input type="text" name="carried_material" value="{{ old('carried_material') }}" class="form-control"
+                                placeholder="Enter Material Type">
+                            @error('carried_material') <small class="text-danger">{{ $message }}</small> @enderror
+                        </div>
+                    </div>
+                </div>
+
+                {{-- ================= RTO Section ================= --}}
+                <div class="border p-4 rounded client-add-box">
+                    <h4 class="fw-bold mb-4 pb-2 border-bottom">RTO</h4>
+                    <div class="row">
+                        <div class="mb-3 col-md-6">
+                            <div class="mb-3 col-md-6">
+                                <label class="form-label">RTO Permit</label>
+                                <select name="rto_permit" class="form-select">
+                                    <option value="">-- RTO Permit --</option>
+                                    <option value="Local Permit (Gujarat Only)" {{ old('rto_permit') == 'Local Permit (Gujarat Only)' ? 'selected' : '' }}>Local Permit (Gujarat Only)</option>
+                                    <option value="National Permit" {{ old('rto_permit') == 'National Permit' ? 'selected' : '' }}>National Permit</option>
+                                </select>
+                                @error('rto_permit') <small class="text-danger">{{ $message }}</small> @enderror
+                            </div>
+
+                        </div>
+
+                        {{-- <div class="mb-3 col-md-6">
+                            <label class="form-label">RTO Permit <span class="text-danger">*</span></label>
+                            <input type="text" name="rto_permit" value="{{ old('rto_permit') }}" class="form-control"
+                                placeholder="Enter RTO Permit Type">
+                            @error('rto_permit') <small class="text-danger">{{ $message }}</small> @enderror
+                        </div> --}}
+
+                        <div class="mb-3 col-md-6">
+                            <label class="form-label">RTO Permit Expire Date <span class="text-danger">*</span></label>
+                            <input type="date" name="rto_expire_date" value="{{ old('rto_expire_date') }}" class="form-control">
+                            @error('rto_expire_date') <small class="text-danger">{{ $message }}</small> @enderror
+                        </div>
+
+                        <div class="mb-3 col-md-6">
+                            <label class="form-label">Upload RTO Permit (jpg, jpeg, png, pdf)</label>
+                            <input type="file" name="rto_permit_image" class="form-control" accept=".jpg,.jpeg,.png,.pdf">
+                            @error('rto_permit_image') <small class="text-danger">{{ $message }}</small> @enderror
+                        </div>
+                    </div>
+                </div>
+
+                {{-- ================= PUC Section ================= --}}
+                <div class="border p-4 rounded client-add-box">
+                    <h4 class="fw-bold mb-4 pb-2 border-bottom">PUC</h4>
+                    <div class="row">
+                        <div class="mb-3 col-md-6">
+                            <label class="form-label">PUC No. <span class="text-danger">*</span></label>
+                            <input type="text" name="puc_no" value="{{ old('puc_no') }}" class="form-control"
+                                placeholder="Enter PUC Number">
+                            @error('puc_no') <small class="text-danger">{{ $message }}</small> @enderror
+                        </div>
+
+                        <div class="mb-3 col-md-6">
+                            <label class="form-label">PUC Expire Date <span class="text-danger">*</span></label>
+                            <input type="date" name="puc_expire_date" value="{{ old('puc_expire_date') }}" class="form-control">
+                            @error('puc_expire_date') <small class="text-danger">{{ $message }}</small> @enderror
+                        </div>
+
+                        <div class="mb-3 col-md-6">
+                            <label class="form-label">Upload PUC (jpg, jpeg, png, pdf)</label>
+                            <input type="file" name="puc_image" class="form-control" accept=".jpg,.jpeg,.png,.pdf">
+                            @error('puc_image') <small class="text-danger">{{ $message }}</small> @enderror
+                        </div>
+                    </div>
+                </div>
+
+                {{-- ================= Insurance Section ================= --}}
+                <div class="border p-4 rounded client-add-box">
+                    <h4 class="fw-bold mb-4 pb-2 border-bottom">Insurance</h4>
+                    <div class="row">
+                        <div class="mb-3 col-md-6">
+                            <label class="form-label">Insurance No. <span class="text-danger">*</span></label>
+                            <input type="text" name="insurence_no" value="{{ old('insurence_no') }}" class="form-control"
+                                placeholder="Enter Insurance Number">
+                            @error('insurence_no') <small class="text-danger">{{ $message }}</small> @enderror
+                        </div>
+
+                        <div class="mb-3 col-md-6">
+                            <label class="form-label">Insurance Expire Date <span class="text-danger">*</span></label>
+                            <input type="date" name="insurence_expire_date" value="{{ old('insurence_expire_date') }}" class="form-control">
+                            @error('insurence_expire_date') <small class="text-danger">{{ $message }}</small> @enderror
+                        </div>
+
+                        <div class="mb-3 col-md-6">
+                            <label class="form-label">Upload Insurance (jpg, jpeg, png, pdf)</label>
+                            <input type="file" name="insurence_image" class="form-control" accept=".jpg,.jpeg,.png,.pdf">
+                            @error('insurence_image') <small class="text-danger">{{ $message }}</small> @enderror
+                        </div>
+                    </div>
+                </div>
+
+                {{-- ================= Fitness Section ================= --}}
+                <div class="border p-4 rounded client-add-box">
+                    <h4 class="fw-bold mb-4 pb-2 border-bottom">Fitness</h4>
+                    <div class="row">
+                        <div class="mb-3 col-md-6">
+                            <label class="form-label">Fitness No. <span class="text-danger">*</span></label>
+                            <input type="text" name="fitness_no" value="{{ old('fitness_no') }}" class="form-control"
+                                placeholder="Enter Fitness Number">
+                            @error('fitness_no') <small class="text-danger">{{ $message }}</small> @enderror
+                        </div>
+
+                        <div class="mb-3 col-md-6">
+                            <label class="form-label">Fitness Expire Date <span class="text-danger">*</span></label>
+                            <input type="date" name="fitness_expire_date" value="{{ old('fitness_expire_date') }}" class="form-control">
+                            @error('fitness_expire_date') <small class="text-danger">{{ $message }}</small> @enderror
+                        </div>
+
+                        <div class="mb-3 col-md-6">
+                            <label class="form-label">Upload Fitness Certificate (jpg, jpeg, png, pdf)</label>
+                            <input type="file" name="fitness_image" class="form-control" accept=".jpg,.jpeg,.png,.pdf">
+                            @error('fitness_image') <small class="text-danger">{{ $message }}</small> @enderror
+                        </div>
+                    </div>
+                </div>
+
+                {{-- ================= Submit Buttons ================= --}}
+                <div class="d-flex gap-3 mt-4">
+                    <button type="submit" class="btn btn-submit px-4">Submit</button>
+                    <button type="reset" class="btn btn-clear px-4">Clear</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+@endsection

@@ -8,8 +8,6 @@ use App\Http\Controllers\admin\VendorController;
 use App\Http\Controllers\admin\FleetController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\AuthController;
-
-
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\admin\AdminController;
 use App\Http\Controllers\ProfileController;
@@ -30,11 +28,27 @@ Route::middleware(['auth'])->group(function () {
     Route::post('logout', [AuthController::class, 'logout'])->name('logout');
 
 
+
+    // serve user images to header (profile picture)
+    Route::get('/user-images/{filename}', function ($filename) {
+        $path = base_path('assets/settings/' . $filename);
+
+        if (!file_exists($path)) {
+            abort(404);
+        }
+
+        $mime = mime_content_type($path);
+        return response()->file($path, ['Content-Type' => $mime]);
+    })->where('filename', '.*');
+
+
+
     //Dashboard
     Route::get('/', function () {
         return view('admin.dashboard');
     });
     Route::get('/dashboard',  [HomeController::class,'dashboard'])->middleware('auth')->name('dashboard');
+    Route::get('/lr-generation',  [HomeController::class,'lr'])->name('lr');
 
 
     // Client Routes
@@ -49,11 +63,6 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/client/import',[ClientController::class, 'importClient'])->name('client.import');
     Route::post('/client/import-csv', [ClientController::class, 'importCsv'])->name('client.importCsv');
     Route::get('/client/export-csv', [ClientController::class, 'exportCsv'])->name('client.exportCsv');
-
-
-
-
-
 
 
     // Driver Routes
@@ -98,10 +107,7 @@ Route::middleware(['auth'])->group(function () {
     Route::put('/user/{id}', [UserController::class, 'update'])->name('user.update');
     Route::get('/users/data', [UserController::class, 'getUsers'])->name('users.data');
     Route::delete('/users/{id}', [UserController::class, 'deleteUser'])->name('users.delete');
-
-
-
-
+    
 
     //Admin Profile
     Route::get('admin/profile/edit-profile', [AdminController::class, 'edit_profile'])->name('admin.edit.profile');

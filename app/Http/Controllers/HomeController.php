@@ -26,6 +26,12 @@ class HomeController extends Controller
         return view('admin.dashboard');
     }
 
+
+    public function lr()
+    {
+        return view('admin.lr');
+    }
+
    
 
 

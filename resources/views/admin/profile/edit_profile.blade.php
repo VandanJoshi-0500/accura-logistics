@@ -35,7 +35,7 @@
                         if(!empty($user->image)){
                             $image=URL::asset("Assets/settings/".$user->image);
                         }else{
-                            $image = URL::asset('assets/user-profile.png');
+                            $image = URL::asset('assets/user-profile.jpg');
                         }
                         ?>
                             <input type="hidden" name="uploded_image" value="{{ $user->image }}">

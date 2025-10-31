@@ -44,7 +44,7 @@
         <span class="unique-link-text">Dashboard</span>
       </a>
 
-      <a href="#" class="unique-sidebar-link">
+      <a href="{{route('lr')}}" class="unique-sidebar-link">
         <i class="fa-solid fa-file-invoice-dollar"></i>
         <span class="unique-link-text">LR Generation</span>
       </a>
